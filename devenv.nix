@@ -4,6 +4,8 @@ let
   system = pkgs.stdenv.hostPlatform.system;
 in
 {
+  imports = [ /workspace/common/main/devenv.nix ];
+
   packages = with pkgs; [
     bun
     coreutils
