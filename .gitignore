@@ -5,6 +5,7 @@ dist/
 lib/onnxruntime/
 node_modules/
 .devenv/
+.direnv/
 devenv.local.nix
 zellij-*/
 bin/
