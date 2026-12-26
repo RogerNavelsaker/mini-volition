@@ -1,0 +1,17 @@
+name = "mini-volition"
+include = ["/workspace/common/main"]
+
+packages = [
+  "nx.coreutils",
+  "nx.findutils",
+  "nx.gawk",
+  "nx.sqlite",
+  "rn.trellis",
+]
+
+[hooks]
+on_enter = '''
+export META_REPO_ROOT="$(pwd)"
+export PATH="$META_REPO_ROOT/bin:$PATH"
+echo "mini-volition den active"
+'''

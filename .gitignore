@@ -4,7 +4,8 @@ build/
 dist/
 lib/onnxruntime/
 node_modules/
-.devenv/
+.den/.cache
+.den/.gc-root
 .direnv/
 devenv.local.nix
 zellij-*/
