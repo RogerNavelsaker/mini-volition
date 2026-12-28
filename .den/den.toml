@@ -1,5 +1,5 @@
 name = "mini-volition"
-include = ["/workspace/common/main"]
+include = ["/workspace/common/main", "hub.typescript"]
 
 packages = [
   "nx.coreutils",
@@ -8,6 +8,9 @@ packages = [
   "nx.sqlite",
   "rn.trellis",
 ]
+
+[envs]
+hub = "github:RogerNavelsaker/denhub"
 
 [hooks]
 on_enter = '''
