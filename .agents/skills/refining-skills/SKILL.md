@@ -1,6 +1,6 @@
 ---
 name: refining-skills
-description: Recursively improves the agent toolchain. Analyzes failure patterns and successful workflows from mulch records to update and refine the .llm/skills/ instructions. Ensures the collective intelligence of the system compounds over time.
+description: Recursively improves the agent toolchain. Analyzes failure patterns and successful workflows from mulch records to update and refine the .agents/skills/ instructions. Ensures the collective intelligence of the system compounds over time.
 ---
 
 # Refining skills

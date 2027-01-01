@@ -159,8 +159,8 @@ Not available during development and must not be referenced by dev workflows:
 - `fleet`, `fleet-librarian`, `inference-cloud-anthropic`, `inference-cloud-google`, `inference-cloud-openai`, `inference-cloud-openrouter`
 - `inference-local-embed`, `inference-local-rerank`, `inference-local-small`, `inference-local-medium`, `fleet-reporter`
 
-Agent behavior contract: `AGENTS.md` (symlinked as `CLAUDE.md`, `GEMINI.md`, `CODEX.md` → `.llm/AGENTS.md`).
-Workflow runbooks: `.llm/skills/<workflow>/SKILL.md` (surfaced to each CLI via `.claude/skills`, `.gemini/skills`, `.codex/skills` symlinks).
+Agent behavior contract: `AGENTS.md` (the only instruction file; no `CLAUDE.md`, `GEMINI.md`, or `CODEX.md`).
+Workflow runbooks: `.agents/skills/<workflow>/SKILL.md` (surfaced to Claude Code via the `.claude/skills` → `../.agents/skills` symlink).
 
 ## Branching model
 
