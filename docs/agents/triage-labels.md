@@ -1,6 +1,6 @@
 # Triage Labels
 
-The skills speak in terms of five canonical triage roles. This file maps those roles to the actual label strings used in Seeds (`sd label add <id> <label>` / `sd label remove <id> <label>`).
+The skills speak in terms of five canonical triage roles. This file maps those roles to the actual label strings used in Seeds (`sd label add <id> <label>` / `sd label rm <id> <label>`).
 
 | Label in mattpocock/skills | Label in our tracker | Meaning                                  |
 | -------------------------- | -------------------- | ---------------------------------------- |
