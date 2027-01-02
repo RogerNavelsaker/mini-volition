@@ -10,7 +10,7 @@ The Flywheel is a learning system. Use this skill to transform tacit operational
 ## When to trigger
 
 - A task is closed, and significant learnings were recorded in `mulch`.
-- A recurring failure pattern is identified in `ml search` hits.
+- A recurring failure pattern is identified in `mulch search` hits.
 - A new project-specific convention is established.
 - A tool update changes the optimal workflow.
 
@@ -18,8 +18,8 @@ The Flywheel is a learning system. Use this skill to transform tacit operational
 
 1. **Harvest Learnings**:
    ```
-   ml search --type failure
-   ml search --type convention
+   mulch search --type failure
+   mulch search --type convention
    ```
    Identify hits from the current project phase.
 
@@ -29,7 +29,7 @@ The Flywheel is a learning system. Use this skill to transform tacit operational
 
 3. **Verify and Apply**:
    - Use `write_file` or `replace` to update the skill.
-   - Run `cn sync` if the skill is linked to a canopy prompt.
+   - Run `canopy sync` if the skill is linked to a canopy prompt.
 
 4. **Communicate**:
    - Broadcast the refinement:

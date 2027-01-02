@@ -5,7 +5,7 @@ description: Records durable knowledge — patterns, conventions, decisions, fai
 
 # Capturing knowledge
 
-Write facts that outlive the task. Primary tools: `ml` (mulch) and `ctx_knowledge` (lean-ctx).
+Write facts that outlive the task. Primary tools: `mulch` (mulch) and `ctx_knowledge` (lean-ctx).
 
 ## When to trigger
 
@@ -20,11 +20,11 @@ Write facts that outlive the task. Primary tools: `ml` (mulch) and `ctx_knowledg
 ### 1. Persistent project knowledge (mulch)
 Use for durable, repo-wide facts.
 
-1. **Check for duplicates** — `ml search "<keywords>"`. Update an existing record rather than adding a near-duplicate; use `ml edit <domain> <id>` or `ml outcome <domain> <id>`.
+1. **Check for duplicates** — `mulch search "<keywords>"`. Update an existing record rather than adding a near-duplicate; use `mulch edit <domain> <id>` or `mulch outcome <domain> <id>`.
 2. **Classify** — pick exactly one type: `pattern`, `convention`, `decision`, `failure`, `reference`, `guide`.
 3. **Record**:
    ```
-   ml record <domain> --type <type> --name "..." --description "..." [--evidence-commit <sha>]
+   mulch record <domain> --type <type> --name "..." --description "..." [--evidence-commit <sha>]
    ```
 
 ### 2. Fast knowledge capture (lean-ctx)
@@ -48,6 +48,6 @@ ctx_knowledge({
 
 - Lead with the fact. Follow with *why* and *how to apply*.
 - One record = one fact. Don't bundle.
-- Update or delete stale records. `ml doctor` flags decay — treat its output as work, not noise.
-- If a `failure` record's resolution is now enforced by code or CI, note that and consider `ml delete` after `--evidence-commit` is linked.
-- Never open the expertise JSONL files directly. Query via `ml search` / `ml query` / `ml ready`.
+- Update or delete stale records. `mulch doctor` flags decay — treat its output as work, not noise.
+- If a `failure` record's resolution is now enforced by code or CI, note that and consider `mulch delete` after `--evidence-commit` is linked.
+- Never open the expertise JSONL files directly. Query via `mulch search` / `mulch query` / `mulch ready`.

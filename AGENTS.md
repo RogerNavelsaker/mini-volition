@@ -11,15 +11,15 @@ Full rules: @LEAN-CTX.md
 
 ### Issue tracker
 
-Issues, specs, and plans are tracked git-natively in Seeds (`sd`, `.seeds/`), analyzed and prioritized across dependency graphs with Terrarium (`tr` / `terrarium`), and paired with Mulch (`ml`, `.mulch/`) for structured expertise, decisions, and outcomes. See `docs/agents/issue-tracker.md`.
+Issues, specs, and plans are tracked git-natively in Seeds (`seeds`, `.seeds/`), analyzed and prioritized across dependency graphs with Seeds graph tools (`seeds graph`), and paired with Mulch (`mulch`, `.mulch/`) for structured expertise, decisions, and outcomes. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
-Default five-role triage label vocabulary (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`) applied via `sd label` and ranked with `tr triage` / `tr priority`. See `docs/agents/triage-labels.md`.
+Default five-role triage label vocabulary (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`) applied via `seeds label` and ranked with `seeds triage` / `seeds priority`. See `docs/agents/triage-labels.md`.
 
 ### Domain docs
 
-Single-context layout (`GLOSSARY.md` + `docs/adr/` at the repo root), paired with Mulch (`ml prime` / `ml query` / `ml record`) for structured conventions and decisions. See `docs/agents/domain.md`.
+Single-context layout (`GLOSSARY.md` + `docs/adr/` at the repo root), paired with Mulch (`mulch prime` / `mulch query` / `mulch record`) for structured conventions and decisions. See `docs/agents/domain.md`.
 
 ---
 
@@ -30,9 +30,9 @@ Local-first multi-agent runtime. Short CLI aliases own durable state; workflow-c
 
 ## Aliases
 - `tl` = trellis, specs and plans.
-- `ml` = mulch, durable knowledge and decisions.
-- `cn` = canopy, pinned prompts.
-- `sd` = seeds, tasks and execution state.
+- `mulch` = mulch, durable knowledge and decisions.
+- `canopy` = canopy, pinned prompts.
+- `seeds` = seeds, tasks and execution state.
 - `devenv.yaml`, `devenv.nix`, and `devenv.lock` define this repo's development environment.
 
 ## Rules
@@ -49,17 +49,17 @@ Local-first multi-agent runtime. Short CLI aliases own durable state; workflow-c
 ## Tool scope
 Dev agents (Claude Code, Gemini CLI, Codex CLI) may use:
 - `git`, `gh`
-- `tl`, `sd`, `ml`, `cn`
+- `tl`, `seeds`, `mulch`, `canopy`
 - `bun` (build/test)
 - Standard Linux utilities
 
 ### CLI-First Principle
-Never access state directories (`.seeds/`, `.trellis/`, `.mulch/`, `.canopy/`) directly via filesystem tools (`ls`, `cat`, `grep`, `ctx_read`). Use the provided CLIs (`sd`, `tl`, `ml`, `cn`). They return structured data (`--json`), apply invariants, and emit events. Any agent bypassing these services to read storage files directly will be terminated. Direct file interaction is reserved solely for catastrophic system recovery.
+Never access state directories (`.seeds/`, `.trellis/`, `.mulch/`, `.canopy/`) directly via filesystem tools (`ls`, `cat`, `grep`, `ctx_read`). Use the provided CLIs (`seeds`, `tl`, `mulch`, `canopy`). They return structured data (`--json`), apply invariants, and emit events. Any agent bypassing these services to read storage files directly will be terminated. Direct file interaction is reserved solely for catastrophic system recovery.
 
-**Data Extraction:** When retrieving large JSON payloads from these CLIs (e.g., `sd list --json`), **never redirect the output to an intermediate file just to read it back**. This is an anti-pattern. Instead, use one of the following methods:
+**Data Extraction:** When retrieving large JSON payloads from these CLIs (e.g., `seeds list --json`), **never redirect the output to an intermediate file just to read it back**. This is an anti-pattern. Instead, use one of the following methods:
 1. `ctx_shell` with `raw=true` to skip compression.
 2. The native `run_shell_command` which returns uncompressed output.
-3. Nushell (`nu_evaluate`) to process the JSON directly in the pipeline (e.g., `sd list --json | from json`).
+3. Nushell (`nu_evaluate`) to process the JSON directly in the pipeline (e.g., `seeds list --json | from json`).
 
 Dev agents **must not** assume these are available — they are the binaries this repo *produces* and are not on the development path:
 - `agent-mail`, `agent-state`, `agent-jobs`, `agent-memory`, `agent-runtime`, `operator-console`
@@ -76,7 +76,7 @@ These only exist at runtime inside a built, running fleet. Never reference them 
 - **Publishing.** `main` only ever fast-forwards to `integration` at an explicit publish boundary (milestone, operator sign-off). Then `git push origin main`.
 
 ## Skills (workflow-centric)
-Each skill may use multiple tools (`sd`, `ml`, `tl`, `cn`, git, build).
+Each skill may use multiple tools (`seeds`, `mulch`, `tl`, `canopy`, git, build).
 
 - `.agents/skills/priming-context/SKILL.md` — recover state at session start or after compaction
 - `.agents/skills/scoping-changes/SKILL.md` — turn a request into issue + spec + plan + feature branch
