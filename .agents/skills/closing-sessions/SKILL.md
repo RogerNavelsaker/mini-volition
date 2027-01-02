@@ -34,9 +34,9 @@ Tier 1 Close:
 - [ ] 5. Merge the feature (preserve branch shape):
          git merge --no-ff <slug> -m "merge: <slug> (#<issue-id>)"
 - [ ] 6. Verify post-merge:     bun run scripts/build.ts && bun test
-- [ ] 7. Close the issue:       sd close <issue-id>
-- [ ] 7a. Unblock dependents:  sd unblock --all <issue-id>
-- [ ] 8. Sync state dirs:       sd sync && ml sync && tl sync && cn sync && fx sync
+- [ ] 7. Close the issue:       seeds close <issue-id>
+- [ ] 7a. Unblock dependents:  seeds unblock --all <issue-id>
+- [ ] 8. Sync state dirs:       seeds sync && mulch sync && tl sync && canopy sync && fx sync
 - [ ] 9. Save session:          ctx_session(action: "save")
 - [ ] 10. Retire the feature worktree:
          cd <main-worktree>
@@ -89,7 +89,7 @@ Tier 2 Close:
 - [ ] 4. Open the PR:           gh pr create --base main --head <slug> \
                                    --title "<type>: <summary>" \
                                    --body-file <(tl plan show <slug>)
-- [ ] 5. Link PR to issue:      sd update <issue-id> --body "PR: $(gh pr view <slug> --json url -q .url)"
+- [ ] 5. Link PR to issue:      seeds update <issue-id> --body "PR: $(gh pr view <slug> --json url -q .url)"
 - [ ] 6. Check CI:              gh pr checks <slug>
 - [ ] 7. Park pending review — do not merge. Await operator or reviewer sign-off.
 ```
@@ -123,7 +123,7 @@ If `--ff-only` fails, `main` diverged — investigate before forcing anything.
 ## Handoff (if parking, not finishing)
 
 - `tl handoff append <slug> --to <agent> --summary "current step N; next action; open questions"`.
-- `sd update <issue-id> --body "handoff to <agent>, branch <slug>"`.
+- `seeds update <issue-id> --body "handoff to <agent>, branch <slug>"`.
 - `ctx_handoff(action: "create", paths: ["..."])` to share signatures of modified files.
 - `ctx_agent(action: "handoff", to_agent: "<agent>", message: "...")` for direct notification.
 - Do **not** merge to integration on behalf of an unfinished handoff. The receiving agent finishes the close.

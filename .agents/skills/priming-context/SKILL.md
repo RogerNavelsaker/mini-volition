@@ -1,6 +1,6 @@
 ---
 name: priming-context
-description: Loads durable project state at session start or to answer status questions — open issues, prior decisions, active specs/plans/handoffs, and pinned prompts — by calling the `sd` / `ml` / `tl` / `cn` primes. Use at session start, after `/compact` or `/clear`, when the agent seems to have lost context, or when the user asks "what's next", "what's open", "current tasks", "active plans", or "backlog".
+description: Loads durable project state at session start or to answer status questions — open issues, prior decisions, active specs/plans/handoffs, and pinned prompts — by calling the `seeds` / `mulch` / `tl` / `canopy` primes. Use at session start, after `/compact` or `/clear`, when the agent seems to have lost context, or when the user asks "what's next", "what's open", "current tasks", "active plans", or "backlog".
 ---
 
 # Priming context
@@ -17,10 +17,10 @@ Run at session start, and any time the user asks what work is open or in flight.
 ## Flow
 
 1. `ctx_overview(task: "...")` — get a task-relevant project map and high-signal starting point.
-2. `sd list --status open --json` — open issues and task state.
-3. `ml prime --context` — knowledge records relevant to git-changed files.
+2. `seeds list --status open --json` — open issues and task state.
+3. `mulch prime --context` — knowledge records relevant to git-changed files.
 4. `tl list --status active --json` — active specs, active plans.
-5. `cn list` — available pinned prompts.
+5. `canopy list` — available pinned prompts.
 6. `ctx_preload(task: "...")` — proactively cache task-relevant files with L-curve-optimized summaries.
 
 Run in order. Each step answers a different question; skipping one risks duplicate work or rediscovering a known failure.
@@ -28,7 +28,7 @@ Run in order. Each step answers a different question; skipping one risks duplica
 ## After priming
 
 - Is there an open issue matching the request? If not, go to `scoping-changes`.
-- Did `ml prime --context` surface a prior decision or failure touching the target files? Read it before acting.
+- Did `mulch prime --context` surface a prior decision or failure touching the target files? Read it before acting.
 - Is a plan already active for this area? Go to `executing-plans`.
 
 ## Rules

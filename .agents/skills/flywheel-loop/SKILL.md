@@ -17,17 +17,17 @@ Create or update a **Trellis Spec** (`tl spec`).
 Translate the Plan into **Seeds** (the equivalent of Flywheel "Beads").
 - **Goal**: Create self-contained, dependency-aware tasks.
 - **Output**: Interconnected Seeds issues.
-- **Tool**: `sd create`, `sd dep add <child> <parent>`.
+- **Tool**: `seeds create`, `seeds dep add <child> <parent>`.
 
 ## 3. Triage
 Select the highest-leverage "ready" task from the graph.
 - **Goal**: Focus on unblocked work that unblocks the most downstream tasks.
-- **Tool**: `triage-work` (Skill), `sd ready`, `sd stats`.
+- **Tool**: `triage-work` (Skill), `seeds ready`, `seeds stats`.
 
 ## 4. Coordinate
 Use **Coordinating Agents** primitives to prevent merge conflicts and align with other agents/operator.
 - **Goal**: prevent duplicate work, announce intent, and transfer control safely.
-- **Tool**: `coordinating-agents` (Skill), `ctx_agent`, `sd update`, `tl handoff`.
+- **Tool**: `coordinating-agents` (Skill), `ctx_agent`, `seeds update`, `tl handoff`.
 
 ## 5. Implement (Code Space)
 Implement and test locally.
@@ -38,14 +38,14 @@ Implement and test locally.
 ## 6. Close / Verify
 Perform self-review and close the task.
 - **Goal**: Verify behavioral correctness and structural integrity.
-- **Tool**: `closing-sessions` (Skill), `sd close`, `ml record`.
+- **Tool**: `closing-sessions` (Skill), `seeds close`, `mulch record`.
 
 ## 7. Refine (Recursive Improvement)
 Update skills based on recorded learnings.
 - **Goal**: Ensure the system improves itself.
-- **Tool**: `refining-skills` (Skill), `ml search`.
+- **Tool**: `refining-skills` (Skill), `mulch search`.
 
 ## Core Mandate
 - **Plan-Centric Autonomy**: 85% of effort belongs in Plan Space.
 - **Fungibility**: All coordination lives in artifacts (Seeds, Specs, Mail), not agent memory.
-- **Recursive Improvement**: Use `ml record` to identify failure patterns and update these skills.
+- **Recursive Improvement**: Use `mulch record` to identify failure patterns and update these skills.

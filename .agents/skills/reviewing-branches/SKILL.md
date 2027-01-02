@@ -27,7 +27,7 @@ Read the diff, verify the claims, run the gates. No GitHub round-trip required.
 ```
 Branch Review (<slug>):
 - [ ] 1. Locate scope artifacts:
-        - Seeds issue:   sd show <issue-id>
+        - Seeds issue:   seeds show <issue-id>
         - Plan:          tl plan show <slug>
         - Spec:          tl spec show <slug>        (if present)
 - [ ] 2. Confirm commit log matches the plan:
@@ -40,7 +40,7 @@ Branch Review (<slug>):
         `git diff integration...<slug> --stat`
         Are touched files justified by the plan? Flag surprises.
 - [ ] 5. Cross-reference prior art:
-        ml search "<keywords from diff>"            (any relevant decisions/failures?)
+        mulch search "<keywords from diff>"            (any relevant decisions/failures?)
 - [ ] 6. Run the gates locally:
         bun run scripts/build.ts
         bun test
@@ -61,14 +61,14 @@ Branch Review (<slug>):
 - `git show <sha>` — full view of any single commit.
 - `git diff integration...<slug> -- <path>` vs `git show <slug>:<path>` — compare single file at two revs (`<(...)` process substitution unsupported in Nu/ctx_shell).
 - `git diff integration...<slug> | ^grep -nE 'agent-|fleet-'` — catch runtime-binary leakage (prefix `^grep` to invoke system grep in Nu).
-- `sd show <issue-id>` / `sd show <issue-id> --json` — inspect the linked issue.
-- `ml query <domain> --type failure --json` — scan prior failure shapes in one domain.
+- `seeds show <issue-id>` / `seeds show <issue-id> --json` — inspect the linked issue.
+- `mulch query <domain> --type failure --json` — scan prior failure shapes in one domain.
 
 ## Review outcome
 
 Post the verdict through the channel the author used to hand off:
 - Append to the plan's handoff log: `tl handoff append <slug> --to <author> --summary "<verdict>: ..."`.
-- Or note on the issue: `sd update <issue-id> --body "review: <verdict> — <details>"`.
+- Or note on the issue: `seeds update <issue-id> --body "review: <verdict> — <details>"`.
 
 Do **not** invent a review channel using runtime binaries — `agent-mail` is not available during development.
 

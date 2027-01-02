@@ -14,9 +14,9 @@ Three layered channels, cheapest first. Pick the smallest that fits.
 When the conversation belongs to an existing task:
 
 ```
-sd update <issue-id> --body "@reviewer: diff looks off in harness.ts L412"
-sd show   <issue-id>                     # read current state
-sd show   <issue-id> --json              # machine-readable
+seeds update <issue-id> --body "@reviewer: diff looks off in harness.ts L412"
+seeds show   <issue-id>                     # read current state
+seeds show   <issue-id> --json              # machine-readable
 ```
 
 Convention: prefix the body with `@<to>:` (or `@all:`) so agents can filter visually.

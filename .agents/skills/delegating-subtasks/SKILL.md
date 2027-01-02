@@ -25,24 +25,24 @@ Hand off a bounded subtask to a sub-agent of the host CLI, using a canopy-manage
 
 1. **Find or author a prompt** in canopy:
    ```
-   cn list
-   cn show <name>
+   canopy list
+   canopy show <name>
    ```
    If no suitable prompt exists:
    ```
-   cn create --name <gerund-slug> --tag <domain> \
+   canopy create --name <gerund-slug> --tag <domain> \
              --section "role=..." --section "task=..." --section "output=..."
    ```
    Pin the target model in the prompt body or frontmatter, not at the call site.
 
 2. **Validate the prompt's schema** (if one is assigned):
    ```
-   cn validate <name>
+   canopy validate <name>
    ```
 
 3. **Render the prompt text**:
    ```
-   cn render <name>
+   canopy render <name>
    ```
    Capture the rendered text. This is what you pass to the sub-agent tool.
 
@@ -56,7 +56,7 @@ Hand off a bounded subtask to a sub-agent of the host CLI, using a canopy-manage
 
 6. **Track** — if the subtask maps to an open seeds issue, note the delegation:
    ```
-   sd update <issue-id> --body "delegated <name>@<model> → <1-line result>"
+   seeds update <issue-id> --body "delegated <name>@<model> → <1-line result>"
    ```
 
 ## Model selection
@@ -70,5 +70,5 @@ Hand off a bounded subtask to a sub-agent of the host CLI, using a canopy-manage
 - One prompt per task shape. Don't reuse prompts across unrelated work.
 - Pin the model in the prompt. Don't let callers silently upgrade.
 - Sub-agents return results. They don't commit, push, or escalate.
-- Notable prompt revisions are decisions — record via `capturing-knowledge` (`ml record ... --type decision`).
-- Never read `.canopy/*.jsonl` directly — use `cn show` / `cn render` / `cn history`.
+- Notable prompt revisions are decisions — record via `capturing-knowledge` (`mulch record ... --type decision`).
+- Never read `.canopy/*.jsonl` directly — use `canopy show` / `canopy render` / `canopy history`.

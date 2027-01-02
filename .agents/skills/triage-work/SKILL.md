@@ -11,7 +11,7 @@ Operate "one layer up" by analyzing the work frontier. Don't just pick the first
 
 1. **Analyze the frontier**:
    ```
-   sd triage --limit 5
+   terrarium triage --limit 5
    ```
    This ranks "ready" tasks by PageRank + betweenness + critical path score.
 
@@ -19,7 +19,7 @@ Operate "one layer up" by analyzing the work frontier. Don't just pick the first
    - Pick the top-ranked task.
    - Transition to `in_progress`:
      ```
-     sd update <issue-id> --status in_progress --assignee <agent>
+     seeds update <issue-id> --status in_progress --assignee <agent>
      ```
 
 3. **Announce intent** (multi-agent only — skip in solo sessions):
@@ -28,20 +28,20 @@ Operate "one layer up" by analyzing the work frontier. Don't just pick the first
      ctx_agent({
        action: "post",
        category: "status",
-       message: "Starting work on high-leverage foundation (ranked top by sd triage)."
+       message: "Starting work on high-leverage foundation (ranked top by terrarium triage)."
      })
      ```
 
 4. **After closing a task**, unblock its dependents:
    ```
-   sd close <issue-id>
-   sd unblock <dependent-id> --from <issue-id>   # repeat for each downstream issue
+   seeds close <issue-id>
+   seeds unblock <dependent-id> --from <issue-id>   # repeat for each downstream issue
    ```
    Then re-triage — scores shift when blockers clear.
 
 ## Rules
 
-- Always check `sd blocked` if top triage results are blocked.
+- Always check `seeds blocked` if top triage results are blocked.
 - If no tasks are ready, move to **Plan Space** (`scoping-changes`) to create new work.
 - Re-triage after every 3–5 closed tasks; closing a blocker can move previously low-ranked tasks to the top.
-- `sd unblock --all` removes all closed blockers in one call if you don't need per-blocker control.
+- `seeds unblock --all` removes all closed blockers in one call if you don't need per-blocker control.
