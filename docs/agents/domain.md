@@ -12,12 +12,12 @@ If `GLOSSARY.md` or `docs/adr/` don't exist yet, **proceed silently**. Don't fla
 
 ## File structure
 
-Single-context repo paired with Mulch, Seeds, and Terrarium:
+Single-context repo paired with Mulch, Seeds, and Seeds graph tools:
 
 ```
 /
 ├── .mulch/                            ← structured conventions, tactical decisions, patterns, failures (`mulch`)
-├── .seeds/                            ← git-native issue and plan tracking (`seeds`), analyzed via Terrarium (`terrarium`)
+├── .seeds/                            ← git-native issue and plan tracking (`seeds`), analyzed via Seeds graph tools (`seeds graph`)
 ├── GLOSSARY.md                        ← pure domain vocabulary (created lazily)
 └── docs/
     ├── adr/                           ← high-ceremony, hard-to-reverse architectural trade-offs (created lazily)

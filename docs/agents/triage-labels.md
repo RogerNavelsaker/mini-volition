@@ -14,4 +14,4 @@ Category roles use the label strings `bug` (paired with `--type bug`) and `enhan
 
 When a skill mentions a role (e.g. "apply the AFK-ready triage label"), apply the corresponding label string from this table via `seeds label`. Seeds accepts labels directly on issues without separate label pre-creation.
 
-During `/triage`, combine label filters (`seeds list --unlabeled --json`, `seeds list --label needs-triage --json`, `seeds ready --label ready-for-agent --json`) with Terrarium (`terrarium triage --json`, `terrarium priority --json`, `terrarium graph --bottlenecks`) to rank ready tickets and align issue priority (`P0`–`P4`) with dependency-graph bottlenecks.
+During `/triage`, combine label filters (`seeds list --unlabeled --json`, `seeds list --label needs-triage --json`, `seeds ready --label ready-for-agent --json`) with Seeds graph tools (`seeds triage --json`, `seeds priority --json`, `seeds graph --bottlenecks`) to rank ready tickets and align issue priority (`P0`–`P4`) with dependency-graph bottlenecks.

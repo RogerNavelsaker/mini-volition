@@ -1,6 +1,6 @@
-# Issue tracker: Seeds + Terrarium + Mulch
+# Issue tracker: Seeds + Mulch
 
-Issues, specs, and plans for this repo live git-natively in **Seeds** (`seeds`, `.seeds/`), with **Terrarium** (`terrarium`) providing dependency-graph analysis, topological triage ranking, and parallel track planning over `.seeds/`, and **Mulch** (`mulch`, `.mulch/`) recording structured expertise, decisions, failure resolutions, and session outcomes.
+Issues, specs, and plans for this repo live git-natively in **Seeds** (`seeds`, `.seeds/`), with Seeds graph tools providing dependency-graph analysis, topological triage ranking, and parallel track planning over `.seeds/`, and **Mulch** (`mulch`, `.mulch/`) recording structured expertise, decisions, failure resolutions, and session outcomes.
 
 Never hand-edit `.seeds/*.jsonl` or `.mulch/expertise/*.jsonl`; always use the `seeds` and `mulch` CLIs (which handle file locking, schema validation, and deduplication).
 
@@ -8,7 +8,7 @@ Never hand-edit `.seeds/*.jsonl` or `.mulch/expertise/*.jsonl`; always use the `
 
 ## Session lifecycle
 
-- **Start of session**: run `seeds prime` and `mulch prime` (or `mulch prime --files <paths...>`) to load tracker workflow rules and relevant expertise records; run `terrarium triage --json` (or `terrarium graph --open-only`) when selecting or ordering ready work.
+- **Start of session**: run `seeds prime` and `mulch prime` (or `mulch prime --files <paths...>`) to load tracker workflow rules and relevant expertise records; run `seeds triage --json` (or `seeds graph --open-only`) when selecting or ordering ready work.
 - **Before finishing**: close or file follow-up seeds (`seeds close`, `seeds create --from <id>`), record durable learnings or decisions in Mulch (`mulch learn`, `mulch record <domain> ... --evidence-seeds <id>`), and commit state changes when appropriate (`seeds sync`, `mulch sync`).
 
 ## Conventions (Seeds `seeds`)
@@ -30,19 +30,19 @@ Never hand-edit `.seeds/*.jsonl` or `.mulch/expertise/*.jsonl`; always use the `
 - **Close**: append any final summary to `description` if needed, then `seeds close <id> --reason "..."`.
 - **Commit tracker changes**: `seeds sync` stages and commits `.seeds/`.
 
-## Graph analysis & prioritization (Terrarium `terrarium`)
+## Graph analysis & prioritization (Seeds graph tools)
 
-Terrarium reads `.seeds/issues.jsonl` directly (pass `-d <dir>` when inspecting another checkout's `.seeds/`):
+Seeds graph tools read `.seeds/issues.jsonl` directly (pass `-d <dir>` when inspecting another checkout's `.seeds/`):
 
-- **Rank ready work**: `terrarium triage --json [--limit <n>]` — ranks unblocked issues using PageRank, betweenness centrality, and critical-path length. Use this when answering "what's ready for agents to pick up?" or choosing the highest-leverage next ticket.
+- **Rank ready work**: `seeds triage --json [--limit <n>]` — ranks unblocked issues using PageRank, betweenness centrality, and critical-path length. Use this when answering "what's ready for agents to pick up?" or choosing the highest-leverage next ticket.
 - **Inspect dependency trees & bottlenecks**:
-  - `terrarium graph --open-only` (or `--json` / `--dot`) — dependency tree of open issues
-  - `terrarium graph --critical-path` — longest dependency chain
-  - `terrarium graph --bottlenecks` — high-betweenness blockers holding up downstream work
+  - `seeds graph --open-only` (or `--json` / `--dot`) — dependency tree of open issues
+  - `seeds graph --critical-path` — longest dependency chain
+  - `seeds graph --bottlenecks` — high-betweenness blockers holding up downstream work
 - **Plan parallel execution tracks**: `terrarium plan --json` — partitions work into independent parallel tracks (ideal before dispatching disjoint Orca workers).
-- **Audit priority vs. topology**: `terrarium priority --json` — flags issues whose `P0`–`P4` priority under-weights their blocking impact in the graph.
-- **Validate graph health & metrics**: `terrarium insights --json` — checks cycles, density, articulation points, slack, and centrality metrics after decomposing specs into tickets.
-- **Board & history views**: `terrarium kanban [--json]` for status columns; `terrarium diff [--json]` to compare graph state against a prior git ref.
+- **Audit priority vs. topology**: `seeds priority --json` — flags issues whose `P0`–`P4` priority under-weights their blocking impact in the graph.
+- **Validate graph health & metrics**: `seeds insights --json` — checks cycles, density, articulation points, slack, and centrality metrics after decomposing specs into tickets.
+- **Board & history views**: `seeds kanban [--json]` for status columns; `seeds diff [--json]` to compare graph state against a prior git ref.
 
 ## Expertise & outcome tracking (Mulch `mulch`)
 
@@ -58,11 +58,11 @@ Terrarium reads `.seeds/issues.jsonl` directly (pass `-d <dir>` when inspecting 
 
 ## When a skill says "publish to the issue tracker"
 
-Create the issue(s) in Seeds via `seeds create` (wiring any parent plan or blockers via `seeds plan` / `seeds dep add`). When publishing a multi-ticket dependency graph (e.g. `/to-tickets`), run `terrarium insights --json` and `terrarium priority --json` to verify there are no dependency cycles and priorities align with critical-path blockers. Record accompanying domain or tactical decisions in Mulch with `--evidence-seeds <id>`, and sync `.seeds/` / `.mulch/` per repository commit rules.
+Create the issue(s) in Seeds via `seeds create` (wiring any parent plan or blockers via `seeds plan` / `seeds dep add`). When publishing a multi-ticket dependency graph (e.g. `/to-tickets`), run `seeds insights --json` and `seeds priority --json` to verify there are no dependency cycles and priorities align with critical-path blockers. Record accompanying domain or tactical decisions in Mulch with `--evidence-seeds <id>`, and sync `.seeds/` / `.mulch/` per repository commit rules.
 
 ## When a skill says "fetch the relevant ticket"
 
-Read it with `seeds show <id> --json` (and check linked Mulch records with `mulch search <id>` and dependency context with `seeds dep list <id>` / `terrarium graph --open-only`).
+Read it with `seeds show <id> --json` (and check linked Mulch records with `mulch search <id>` and dependency context with `seeds dep list <id>` / `seeds graph --open-only`).
 
 ## Wayfinding operations
 
@@ -70,7 +70,7 @@ Used by `/wayfinder`. The **map** is an epic seed + plan with **child** seeds as
 
 - **Map**: `seeds create --type epic --labels wayfinder:map --title "..." --description "..."`, paired with `seeds plan create <map-id>` to track child ordering.
 - **Child ticket**: `seeds create --type task --labels wayfinder:<type> --from <map-id> --title "..." --description "..."` (`wayfinder:research` / `wayfinder:prototype` / `wayfinder:grilling` / `wayfinder:task`), adopted into the map plan via `seeds plan adopt <plan-id> <child-id>`.
-- **Blocking**: `seeds dep add <child-id> <blocker-id>` (verify acyclic structure and critical path with `terrarium graph --open-only --critical-path` / `terrarium insights --json`).
-- **Frontier query**: inspect `seeds plan show <map-id> --json` alongside `seeds ready --label-any wayfinder:research,wayfinder:prototype,wayfinder:grilling,wayfinder:task --json` and `terrarium triage --json` (or `terrarium plan --json` when fanning out parallel tracks); pick the first open, unblocked, unassigned (`status == "open"` and no `assignee`) child by plan order (breaking ties by `terrarium triage` score).
+- **Blocking**: `seeds dep add <child-id> <blocker-id>` (verify acyclic structure and critical path with `seeds graph --open-only --critical-path` / `seeds insights --json`).
+- **Frontier query**: inspect `seeds plan show <map-id> --json` alongside `seeds ready --label-any wayfinder:research,wayfinder:prototype,wayfinder:grilling,wayfinder:task --json` and `seeds triage --json` (or `terrarium plan --json` when fanning out parallel tracks); pick the first open, unblocked, unassigned (`status == "open"` and no `assignee`) child by plan order (breaking ties by `seeds triage` score).
 - **Claim**: `seeds update <id> --claim --as <agent>`, the session's first write.
 - **Resolve**: append the answer under `## Answer` in the child's description (`seeds update <id> --description "..."`), close with `seeds close <id> --reason "<gist>"`, append a context pointer under `## Decisions so far` on `<map-id>`, and record durable learnings in Mulch (`mulch record <domain> ... --evidence-seeds <id>`).

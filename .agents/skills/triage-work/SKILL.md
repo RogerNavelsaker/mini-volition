@@ -11,7 +11,7 @@ Operate "one layer up" by analyzing the work frontier. Don't just pick the first
 
 1. **Analyze the frontier**:
    ```
-   terrarium triage --limit 5
+   seeds triage --limit 5
    ```
    This ranks "ready" tasks by PageRank + betweenness + critical path score.
 
@@ -28,7 +28,7 @@ Operate "one layer up" by analyzing the work frontier. Don't just pick the first
      ctx_agent({
        action: "post",
        category: "status",
-       message: "Starting work on high-leverage foundation (ranked top by terrarium triage)."
+       message: "Starting work on high-leverage foundation (ranked top by seeds triage)."
      })
      ```
 
